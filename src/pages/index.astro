@@ -1,7 +1,4 @@
----
-// منطق سایت
----
-
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
@@ -12,19 +9,18 @@
   <body>
     <main class="content-wrapper">
       
-      <!-- هدر بالا با دکمه‌های تم و زبان -->
       <header class="top-header">
-        <button id="theme-toggle" class="header-btn" title="تغییر تم">
+        <button id="theme-toggle" class="header-btn theme-btn-fixed" title="تغییر تم">
           <span class="theme-icon">🌙</span>
         </button>
-        <button id="lang-toggle" class="header-btn lang-btn" title="English">
+        <button id="lang-toggle" class="header-btn lang-btn-fixed" title="English">
           <span class="lang-text">English</span>
         </button>
       </header>
       
       <div class="profile-header">
-        <img src="/hero.jpg" alt="زهرا قدیانی" class="profile-img" />
-        <h1 data-fa="زهرا قدیانی" data-en="Zahra Ghadyani">زهرا قدیانی</h1>
+        <img src="/hero.jpg" alt="آشیان کوچک من" class="profile-img" />
+        <h1 data-fa="آشیان کوچک من" data-en="My Little Nest">آشیان کوچک من</h1>
       </div>
       
       <hr class="divider" />
@@ -74,7 +70,6 @@
     </main>
     
     <script is:inline>
-      // تغییر تم دارک/لایت
       const themeBtn = document.getElementById('theme-toggle');
       const themeIcon = document.querySelector('.theme-icon');
       let isDark = true;
@@ -85,7 +80,6 @@
         themeIcon.textContent = isDark ? '🌙' : '☀️';
       });
       
-      // تغییر زبان فارسی/انگلیسی
       const langBtn = document.getElementById('lang-toggle');
       const langText = document.querySelector('.lang-text');
       let isFa = true;
@@ -103,26 +97,32 @@
     </script>
     
     <style>
+      /* ===== حالت تیره (پیش‌فرض) ===== */
       :root {
-        --bg-page: #1a2840;
-        --bg-content: #243355;
-        --bg-card: #2a3a5f;
-        --text-primary: #e8dcc4;
-        --text-muted: #b8c2d6;
-        --accent: #b86a2c;
-        --accent-light: #d4853a;
-        --divider: #4b6969;
+        --bg-page: #0A1614;
+        --bg-content: #122421;
+        --bg-card: #1A332E;
+        --text-primary: #F5F5F0;
+        --text-muted: #B8C0BC;
+        --heading: #E8C39E;
+        --accent: #E8C39E;
+        --accent-light: #F0D4B0;
+        --author-color: #B8C0BC;
+        --divider: #2A4540;
       }
 
+      /* ===== حالت روشن ===== */
       body.light-mode {
-        --bg-page: #e8e4dc;
-        --bg-content: #f5f1e8;
-        --bg-card: #ffffff;
-        --text-primary: #2a1f17;
-        --text-muted: #5a4536;
-        --accent: #b86a2c;
-        --accent-light: #d4853a;
-        --divider: #c5b8a0;
+        --bg-page: #F9F7F2;
+        --bg-content: #FFFFFF;
+        --bg-card: #FFFFFF;
+        --text-primary: #22252A;
+        --text-muted: #6B7280;
+        --heading: #1E3F38;
+        --accent: #B86B4B;
+        --accent-light: #C57A58;
+        --author-color: #B86B4B;
+        --divider: #E5E0D8;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -150,16 +150,29 @@
         transition: background-color 0.3s;
       }
 
-      /* هدر بالا با دکمه‌های تم و زبان */
+      body.light-mode .content-wrapper {
+        box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+      }
+
       .top-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         position: absolute;
         top: 25px;
-        left: 35px;
-        right: 35px;
+        left: 0;
+        right: 0;
+        height: 0;
         z-index: 10;
+      }
+
+      .theme-btn-fixed {
+        position: absolute;
+        right: 35px;
+        top: 0;
+      }
+
+      .lang-btn-fixed {
+        position: absolute;
+        left: 35px;
+        top: 0;
       }
 
       .header-btn {
@@ -176,16 +189,11 @@
 
       .header-btn:hover {
         background: var(--accent);
-        color: #fff;
+        color: var(--bg-content);
       }
 
-      .theme-icon {
-        font-size: 1.1rem;
-      }
-
-      .lang-btn {
-        font-weight: 500;
-      }
+      .theme-icon { font-size: 1.1rem; }
+      .lang-btn { font-weight: 500; }
 
       .profile-header {
         text-align: center;
@@ -203,19 +211,19 @@
         box-shadow: 0 15px 40px rgba(0,0,0,0.6);
       }
 
+      body.light-mode .profile-img {
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      }
+
       h1 {
         font-size: 2.6rem;
-        color: #ffffff;
+        color: var(--heading);
         font-weight: 400;
         letter-spacing: 2px;
       }
 
-      body.light-mode h1 {
-        color: #2a1f17;
-      }
-
       h2 {
-        color: var(--accent);
+        color: var(--heading);
         font-size: 1.5rem;
         font-weight: 400;
         margin-bottom: 25px;
@@ -224,16 +232,12 @@
       }
 
       h3 {
-        color: #ffffff;
+        color: var(--heading);
         font-size: 1.15rem;
         font-weight: 500;
         margin-bottom: 15px;
         text-align: center;
         letter-spacing: 1px;
-      }
-
-      body.light-mode h3 {
-        color: #2a1f17;
       }
 
       .divider {
@@ -244,9 +248,7 @@
         opacity: 0.6;
       }
 
-      section {
-        margin-bottom: 10px;
-      }
+      section { margin-bottom: 10px; }
 
       .about-section p {
         text-align: justify;
@@ -262,7 +264,13 @@
         margin-bottom: 20px;
         border-right: 3px solid var(--accent);
         box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        transition: transform 0.3s, background-color 0.3s;
+        transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+      }
+
+      body.light-mode .work-item {
+        border: 1px solid var(--divider);
+        border-right: 3px solid var(--accent);
+        box-shadow: 0 5px 20px rgba(0,0,0,0.06);
       }
 
       .work-item:last-child { margin-bottom: 0; }
@@ -272,11 +280,9 @@
         font-style: italic;
         line-height: 2.4;
         text-align: center;
-        color: #f0e5d0;
+        color: var(--text-primary);
         font-size: 1.1rem;
       }
-
-      body.light-mode .poem { color: #3a2818; }
 
       .prose {
         text-align: justify;
@@ -287,7 +293,7 @@
 
       .author {
         text-align: left;
-        color: var(--accent);
+        color: var(--author-color);
         font-style: italic;
         margin-top: 18px;
         font-weight: 500;
@@ -317,9 +323,14 @@
 
       .social-btn:hover {
         background-color: var(--accent-light);
-        color: #fff;
+        color: var(--bg-page);
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(184, 106, 44, 0.5);
+        box-shadow: 0 8px 20px rgba(232, 195, 158, 0.5);
+      }
+
+      body.light-mode .social-btn:hover {
+        color: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(184, 107, 75, 0.4);
       }
 
       footer {
@@ -329,7 +340,6 @@
         font-size: 0.85rem;
       }
 
-      /* ریسپانسیو موبایل - با مشخص بودن لایه‌ها */
       @media (max-width: 600px) {
         body { padding: 15px 10px; }
         .content-wrapper { 
@@ -337,16 +347,16 @@
           border: 1px solid var(--divider);
           box-shadow: 0 10px 30px rgba(0,0,0,0.7);
         }
-        .top-header {
-          top: 15px;
-          left: 15px;
-          right: 15px;
+        body.light-mode .content-wrapper {
+          box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
+        .theme-btn-fixed { right: 15px; }
+        .lang-btn-fixed { left: 15px; }
         .header-btn {
           padding: 6px 14px;
           font-size: 0.85rem;
         }
-        h1 { font-size: 2rem; }
+        h1 { font-size: 1.8rem; }
         .profile-img { width: 180px; height: 180px; }
         .work-item { padding: 25px 20px; }
         .divider { margin: 35px 0; }
